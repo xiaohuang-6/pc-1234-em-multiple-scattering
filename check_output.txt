@@ -1,0 +1,11 @@
+PC-001234 VERIFICATION: PASS
+THM1 DDA Ewald: L0=0.5471099038066192, L-=-0.4260241507272734, L+=0.7709022227747203, 3D band eps>11.788555 or <0.094396
+THM1 Table4 closed-cube diffs: N4=4.44e-16, N8=5.77e-15
+THM2 Trimer g=5: Qext=2.769572191 (pub 2.767, diff=0.002572), Qsca=2.237184062, Qabs=0.532388129
+THM2 Equilibrated kappa: g=5->9.71 (vs 2e40), g=0.1->33.63 (vs 4e44), OT_arb55=4.35e-56
+THM2 Fractal 9-cyl: kappa_eq=14.73, OT_defect=9.38e-28
+THM3 Exact Q(i): Dyson/BS/Ward/CPA=0, Vynck Eq.(25) err=0.718297628095, Lomax haz=2/3, D_ratio=3/4
+THM4 Trans vs Trace: R3(1)=11/10, R3(3/2)=37/30, R3_min=0.9852813742, R2_min=0.9282032302
+THM5 Bounds & Fractal IR: eH=1.2973 < HS-=1.7333 < HS+=3.0677 < eA=3.7500, KK_err=1.22e-37
+THM5 d_f=2.5 IR ratio=3.210613 (sqrt(10)=3.1623), It_rel=0.002243, d_f=2.0 slope=28.935092
+THM6 Quenched vs Annealed: coh_frac 0.9086->0.7493, scint 0.1509->0.3090, incoh_ratio=2.4548

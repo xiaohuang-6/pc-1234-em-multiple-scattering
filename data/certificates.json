@@ -1,0 +1,40 @@
+{
+  "problem": "PC-001234",
+  "schema": "pc-certificates/1",
+  "thm1_d2_Lambda0": "0.54710990380661915970919248517611614",
+  "thm1_d3_Lambda_minus": "-0.42602415072727335955669736528767711",
+  "thm1_d3_Lambda_plus": "0.77090222277472031768976691124658325",
+  "thm1_d3_instability_eps_high": "11.7885552001333237",
+  "thm1_d3_instability_eps_low": "0.0943961236635399605",
+  "thm1_d2_instability_eps_high": "22.2269590722343052",
+  "thm1_d3_table4_N4_closed_cube": {
+    "lmax": 0.677302786669349,
+    "lmin": -0.3896455148525008
+  },
+  "thm1_d3_table4_N8_closed_cube": {
+    "lmax": 0.736537274562218,
+    "lmin": -0.4130173055963477
+  },
+  "thm2_trace_class_ratio_g5": "4/5",
+  "thm2_trimer_g5_Qext": "2.769572191466185106452096",
+  "thm2_trimer_g5_Qsca": "2.237184062003401588788971",
+  "thm2_trimer_g5_Qabs": "0.5323881294627835176631248",
+  "thm2_trimer_g5_published_Qext": 2.767,
+  "thm2_trimer_g5_kappa_eq_max": 10.0,
+  "thm2_trimer_g01_kappa_eq_max": 35.0,
+  "thm3_vynck_eq25_error_frob2_min": 0.51,
+  "thm3_lomax_hazard_ratio_m3": "2/3",
+  "thm3_renewal_D_ratio_m3_g_half": "3/4",
+  "thm4_R3D_beta_1": "11/10",
+  "thm4_R3D_beta_3_2": "37/30",
+  "thm4_R3D_limit_beta_2": "3/2",
+  "thm4_R2D_TE_limit_beta_1": "2",
+  "thm4_R3D_min_exact": "0.9852813742385702928101323",
+  "thm4_R2D_TE_min_exact": "0.9282032302755091741097854",
+  "thm5_hs_minus_stieltjes_t0_d3_phi_1_4": "1/4",
+  "thm5_hs_plus_stieltjes_w0_d3_phi_1_4": "2/11",
+  "thm5_df25_IR_ratio_xi10000_to_xi1000": 3.210615,
+  "thm5_debye_Q13_ReF": "-0.10889175257731959",
+  "thm6_fractal_clustered_coh_frac_max": 0.8,
+  "thm6_fractal_clustered_scint_min": 0.25
+}

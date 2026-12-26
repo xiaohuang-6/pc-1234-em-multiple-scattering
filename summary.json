@@ -1,0 +1,70 @@
+{
+  "problem": "PC-001234",
+  "status": "PASS",
+  "thm1": {
+    "d2_Lambda0_16": "0.5471099038066192",
+    "d2_eps_high": 22.226959072234305,
+    "d3_Lambda_minus_16": "-0.4260241507272734",
+    "d3_Lambda_plus_16": "0.7709022227747203",
+    "d3_eps_high": 11.788555200133324,
+    "d3_eps_low": 0.09439612366353996,
+    "d3_n_high": 3.433446548314583,
+    "table4_N4_diff_max": 4.440892098500626e-16,
+    "table4_N8_diff_max": 5.773159728050814e-15
+  },
+  "thm2": {
+    "frac9_kappa_eq": 14.733812,
+    "frac9_ot_defect": 9.37658481539617e-28,
+    "g01_kappa_eq": 33.633007,
+    "g10_Qext": 2.977196517,
+    "g20_Qext": 3.420093965,
+    "g50_Qext": 4.031410978,
+    "g5_Qabs": 0.532388129463,
+    "g5_Qext": 2.769572191466,
+    "g5_Qsca": 2.237184062003,
+    "g5_kappa_eq": 9.708401,
+    "g5_ot_defect_arb55": 4.350202978665683e-56,
+    "g5_ot_defect_fp64": 4.440892098500626e-16,
+    "g5_pub_Qext_diff": 0.002572
+  },
+  "thm3": {
+    "bs_corrected_Qi_exact": true,
+    "cpa_optical_Qi_exact": true,
+    "dyson_Qi_exact": true,
+    "lomax_hazard_ratio_m3": "2/3",
+    "renewal_D_ratio_m3_g_half": "3/4",
+    "vynck_eq25_error_frob_norm": 0.718297628095,
+    "ward_takahashi_Qi_exact": true
+  },
+  "thm4": {
+    "R2D_TE_beta_half": "26/21",
+    "R2D_TE_min": "0.92820323027550917411",
+    "R3D_beta_1": "11/10",
+    "R3D_beta_3_2": "37/30",
+    "R3D_min": "0.98528137423857029281",
+    "strong_contrast_Im_eps_e_sample": 0.10176046403732739
+  },
+  "thm5": {
+    "debye_kk_rel_err_Re": 1.219716674356828e-37,
+    "df20_It_limit": 8.37758,
+    "df20_log_slope": 28.935092,
+    "df25_IR_decade_ratio": 3.210613,
+    "df25_It_rel_change_1e3_1e4": 0.002243,
+    "eA": 3.75,
+    "eH": 1.2972972972972974,
+    "e_hs_hi": 3.0676691729323307,
+    "e_hs_lo": 1.7333333333333334
+  },
+  "thm6": {
+    "foldy_lax_det_ot_err": 0.0,
+    "fractal_coh_frac": 0.749337,
+    "fractal_incoh_ratio": 2.454849,
+    "fractal_scint": 0.309008,
+    "jensen_gamma_T_vs_beer": [
+      0.25,
+      0.13533528
+    ],
+    "uniform_coh_frac": 0.908594,
+    "uniform_scint": 0.15085
+  }
+}
