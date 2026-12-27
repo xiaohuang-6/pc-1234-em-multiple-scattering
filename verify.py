@@ -505,6 +505,18 @@ def _check_thm3(certs: dict) -> dict:
     if d_ratio != Fraction(certs["thm3_renewal_D_ratio_m3_g_half"]):
         raise ValueError(f"thm3_renewal_D_ratio_m3_g_half mismatch: {d_ratio}")
 
+    # Non-exponential two-point law (s=1/2 w.p. 4/5, s=3 w.p. 1/5) satisfies E[s^2] = 2 E[s]^2 and D = v l_t / d
+    p1, s1, p2, s2 = Fraction(4, 5), Fraction(1, 2), Fraction(1, 5), Fraction(3, 1)
+    Es = p1 * s1 + p2 * s2
+    Es2 = p1 * s1 * s1 + p2 * s2 * s2
+    moment_ratio = Es2 / (Es * Es)
+    if moment_ratio != Fraction(certs["thm3_nonexp_two_point_E_s2_over_Es2"]):
+        raise ValueError(f"thm3_nonexp_two_point_E_s2_over_Es2 mismatch: {moment_ratio}")
+    D_ren = (Es2 / Es + 2 * g_aniso / (1 - g_aniso) * Es) / 2
+    D_lt = Es / (1 - g_aniso)
+    if D_ren != D_lt:
+        raise ValueError(f"thm3 non-exponential D = v l_t / d failed: {D_ren} vs {D_lt}")
+
     # CPA single-site optical theorem exact rational check
     gr, gi, sr, si, v1 = Fraction(1, 5), Fraction(-2, 7), Fraction(1, 3), Fraction(-1, 6), Fraction(7, 4)
     g = Qi(gr, gi)
@@ -578,15 +590,24 @@ def _check_thm4(certs: dict) -> dict:
     if abs(q2_num / q2_den - mp.mpf(r2_half.numerator) / mp.mpf(r2_half.denominator)) > mp.mpf("1e-24"):
         raise ValueError("thm4 R2(1/2) quadrature mismatch")
 
-    # Strong-contrast passivity check (rational test with Im F < 0 => Im eps_e > 0)
-    e1, e2, phi2, d, Fr, Fi = Fraction(1), Fraction(12), Fraction(1, 4), 3, Fraction(1, 5), Fraction(-1, 7)
-    b21 = (e2 - e1) / (e2 + (d - 1) * e1)
-    kappa = Fraction(1, 2)  # positive prefactor
-    den_r = phi2 * (1 - b21 * phi2) + kappa * b21 * Fr
-    den_i = kappa * b21 * Fi
-    eps_e_im = e1 * d * b21 * phi2 * phi2 * (-den_i) / (den_r * den_r + den_i * den_i)
-    if eps_e_im <= 0:
-        raise ValueError("thm4 strong-contrast passivity violated")
+    # Strong-contrast passivity & exact closed-form Im(eps_e) vs defining approximant over Q(i)
+    def _check_im_eps_e(e1, e2, phi2, d, kap, Fr, Fi):
+        b21 = (e2 - e1) / (e2 + (d - 1) * e1)
+        # Defining approximant: eps_e = e1 * (1 + d * b21 * phi2^2 / (phi2*(1 - b21*phi2) + kap*b21*F))
+        den_def = Qi(phi2 * (1 - b21 * phi2) + kap * b21 * Fr, kap * b21 * Fi)
+        eps_e_def = Qi(e1) * (Qi(1) + Qi(d * b21 * phi2 * phi2) / den_def)
+        # Corrected closed form: (-Fi) * d * e1 * kap * phi2^2 * (e2 - e1)^2 / |phi2*((1-phi2)*e2 + (d-1+phi2)*e1) + kap*(e2-e1)*F|^2
+        dc_r = phi2 * ((1 - phi2) * e2 + (d - 1 + phi2) * e1) + kap * (e2 - e1) * Fr
+        dc_i = kap * (e2 - e1) * Fi
+        im_closed = (-Fi) * d * e1 * kap * phi2 * phi2 * ((e2 - e1) ** 2) / (dc_r * dc_r + dc_i * dc_i)
+        if eps_e_def.i != im_closed or im_closed <= 0:
+            raise ValueError(f"thm4 closed-form Im(eps_e) mismatch: def={eps_e_def.i} vs closed={im_closed}")
+        return im_closed
+
+    eps_e_im = _check_im_eps_e(Fraction(1), Fraction(12), Fraction(1, 4), 3, Fraction(1, 2), Fraction(1, 5), Fraction(-1, 7))
+    eps_e_rev = _check_im_eps_e(Fraction(1), Fraction(7), Fraction(3, 10), 3, Fraction(4, 5), Fraction(2, 5), Fraction(-9, 10))
+    if abs(float(eps_e_rev) - float(certs["thm4_Im_eps_e_reviewer_check"])) > 1e-14:
+        raise ValueError(f"thm4_Im_eps_e_reviewer_check mismatch: {float(eps_e_rev):.17g} vs {certs['thm4_Im_eps_e_reviewer_check']}")
 
     return {
         "R3D_beta_1": str(R3(Fraction(1))),
@@ -595,6 +616,7 @@ def _check_thm4(certs: dict) -> dict:
         "R2D_TE_beta_half": str(r2_half),
         "R2D_TE_min": r2_min.str(20, radius=False),
         "strong_contrast_Im_eps_e_sample": float(eps_e_im),
+        "strong_contrast_Im_eps_e_rev_check": round(float(eps_e_rev), 12),
     }
 
 
@@ -612,7 +634,8 @@ def _check_thm5(certs: dict, heavy: dict) -> dict:
     if not (eH < e_hs_lo < e_hs_hi < eA):
         raise ValueError("thm5 Wiener-HS ordering violated")
 
-    # Bergman-Milton Stieltjes poles & sum rules
+    # Bergman-Milton Stieltjes representation: 1 - eps_e/eps1 = int dmu(t) / (1/u - t), u = 1 - eps2/eps1
+    u = 1 - e2 / e1
     t0_lo, w0_lo = phi1 / d, phi2
     t0_hi, w0_hi = Fraction(0), phi2 * (d - 1) / (d - phi2)
     t1_hi, w1_hi = Fraction(d - phi2, d), phi2 * phi1 / (d - phi2)
@@ -620,6 +643,16 @@ def _check_thm5(certs: dict, heavy: dict) -> dict:
         raise ValueError(f"thm5_hs_minus_stieltjes_t0_d3_phi_1_4 mismatch: {t0_lo}")
     if w0_hi != Fraction(certs["thm5_hs_plus_stieltjes_w0_d3_phi_1_4"]):
         raise ValueError(f"thm5_hs_plus_stieltjes_w0_d3_phi_1_4 mismatch: {w0_hi}")
+    bm_lo_lhs = 1 - e_hs_lo / e1
+    bm_lo_rhs = w0_lo / (1 / u - t0_lo)
+    bm_hi_lhs = 1 - e_hs_hi / e1
+    bm_hi_rhs = w0_hi / (1 / u - t0_hi) + w1_hi / (1 / u - t1_hi)
+    if bm_lo_lhs != bm_lo_rhs or bm_hi_lhs != bm_hi_rhs:
+        raise ValueError(f"thm5 Bergman-Milton sign mismatch: HS- {bm_lo_lhs} vs {bm_lo_rhs}, HS+ {bm_hi_lhs} vs {bm_hi_rhs}")
+    if bm_lo_lhs != Fraction(certs["thm5_bm_hs_minus_lhs_d3_phi_1_4"]):
+        raise ValueError(f"thm5_bm_hs_minus_lhs_d3_phi_1_4 mismatch: {bm_lo_lhs}")
+    if (1 - eA / e1) != phi2 / (1 / u - 0) or (1 - eH / e1) != phi2 / (1 / u - phi1):
+        raise ValueError("thm5 Bergman-Milton Wiener sign mismatch")
     if w0_lo != phi2 or w0_lo * t0_lo != phi1 * phi2 / d:
         raise ValueError("thm5 HS- sum rules failed")
     if w0_hi + w1_hi != phi2 or w1_hi * t1_hi != phi1 * phi2 / d:

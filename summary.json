@@ -42,6 +42,7 @@
     "R3D_beta_1": "11/10",
     "R3D_beta_3_2": "37/30",
     "R3D_min": "0.98528137423857029281",
+    "strong_contrast_Im_eps_e_rev_check": 0.198205546493,
     "strong_contrast_Im_eps_e_sample": 0.10176046403732739
   },
   "thm5": {

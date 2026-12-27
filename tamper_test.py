@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""16/16 adversarial tamper suite for PC-001234 verifier and manifest.
+"""19/19 adversarial tamper suite for PC-001234 verifier and manifest.
 
 Each test mutates a single certificate value or archived manifest digest and
 asserts BOTH failure AND the exact expected error substring.
@@ -149,7 +149,28 @@ def main() -> None:
             raise ValueError(f"manifest sha256 mismatch for verify.sh: {got} != {exp}")
     expect_err("16_manifest_sha256", t16, "manifest sha256 mismatch for verify.sh")
 
-    print("TAMPER_TESTS_REJECTED=16/16")
+    # 17. Regression: corrupt non-exponential E[s^2]/E[s]^2 = 2 witness (Theorem 3(c))
+    def t17():
+        c = copy.deepcopy(certs)
+        c["thm3_nonexp_two_point_E_s2_over_Es2"] = "1"
+        V.run_verification(c, heavy)
+    expect_err("17_thm3c_nonexp_moment", t17, "thm3_nonexp_two_point_E_s2_over_Es2 mismatch")
+
+    # 18. Regression: corrupt Theorem 4(b) Im(eps_e) to old wrong-denominator value 0.1786067...
+    def t18():
+        c = copy.deepcopy(certs)
+        c["thm4_Im_eps_e_reviewer_check"] = "0.17860670234513173"
+        V.run_verification(c, heavy)
+    expect_err("18_thm4b_old_den", t18, "thm4_Im_eps_e_reviewer_check mismatch")
+
+    # 19. Regression: corrupt Theorem 5(a) Bergman-Milton sign to old wrong +11/15
+    def t19():
+        c = copy.deepcopy(certs)
+        c["thm5_bm_hs_minus_lhs_d3_phi_1_4"] = "11/15"
+        V.run_verification(c, heavy)
+    expect_err("19_thm5a_stieltjes_sign", t19, "thm5_bm_hs_minus_lhs_d3_phi_1_4 mismatch")
+
+    print("TAMPER_TESTS_REJECTED=19/19")
 
 
 if __name__ == "__main__":

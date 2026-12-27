@@ -21,14 +21,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tamper_test.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B compute_heavy.py   # regenerates data/heavy_audit.json deterministically (~41 s CPU)
 ```
 
-`verify.sh` completes in ~2 s CPU with zero network access (including full regeneration of the 200-realization Theorem 6 Foldy–Lax ensembles from seed `20261234` and cross-checking `data/heavy_audit.json`), writing deterministic `summary.json` and `check_output.txt`. `compute_heavy.py` deterministically regenerates `data/heavy_audit.json` from scratch (no timestamp/runtime fields in JSON). `tamper_test.py` executes 16 single-field adversarial mutations (including `manifest.json` SHA-256 verification) and asserts `TAMPER_TESTS_REJECTED=16/16`.
+`verify.sh` completes in ~2 s CPU with zero network access (including full regeneration of the 200-realization Theorem 6 Foldy–Lax ensembles from seed `20261234` and cross-checking `data/heavy_audit.json`), writing deterministic `summary.json` and `check_output.txt`. `compute_heavy.py` deterministically regenerates `data/heavy_audit.json` from scratch (no timestamp/runtime fields in JSON). `tamper_test.py` executes 19 single-field adversarial mutations (including Revision-2 regressions and `manifest.json` SHA-256 verification) and asserts `TAMPER_TESTS_REJECTED=19/19`.
 
 ## File Inventory
 
 - `proof.md` — Complete mathematical proofs, verbatim paper-audit tables, open problems, and verified references.
 - `compute_heavy.py` — Deterministic generator for `data/heavy_audit.json` (55-dps Ewald & closed-cube Table 4, Arb ball T-matrix solves, 9-cylinder cluster, regularized fractal IR scaling, Debye Kramers–Kronig, and seed-`20261234` two-ensemble Foldy–Lax comparison).
 - `verify.sh`, `verify.py` — Deterministic verifier (exact $\mathbb{Q}(i)$, `fractions.Fraction`, `flint.arb`, `mpmath`, `numpy`/`scipy`, plus direct regeneration of Theorem 6 ensembles).
-- `tamper_test.py` — 16/16 adversarial tamper test suite.
+- `tamper_test.py` — 19/19 adversarial tamper test suite.
 - `data/certificates.json` — Certified theorem values and published-table audit anchors.
 - `data/heavy_audit.json` — Certified heavy-computation archive (55-dps Ewald & Arb ball T-matrix solves, 9-cylinder fractal cluster, 40-dps Debye Kramers–Kronig and fractal IR scaling, 200-realization Foldy–Lax ensembles).
 - `summary.json`, `check_output.txt` — Deterministic verification outputs.
