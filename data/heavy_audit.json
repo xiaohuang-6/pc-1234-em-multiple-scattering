@@ -22,28 +22,30 @@
     "d3_instability_eps_low": "0.0943961236635399605",
     "d3_instability_n_high": "3.43344654831458293",
     "d3_instability_n_low": "0.307239521649705672",
+    "d3_table4_lattice": "closed_cube_{0..N}^3_size_(N+1)^3",
+    "d3_table4_v0": "sin(0.731*t) + 0.5*cos(1.913*t), t=1..3*(N+1)^3",
     "d3_table4_audit": {
       "N4": {
-        "lmax": 0.6430794098258079,
-        "lmin": -0.37408053946455533,
+        "lmax": 0.6773027866693495,
+        "lmin": -0.3896455148525015,
         "pub_lmax": 0.67730278666935,
         "pub_lmin": -0.3896455148525014
       },
       "N8": {
-        "lmax": 0.72878468935842,
-        "lmin": -0.409969548273049,
+        "lmax": 0.7365372745622157,
+        "lmin": -0.41301730559634875,
         "pub_lmax": 0.73653727456221,
         "pub_lmin": -0.4130173055963489
       },
       "N12": {
-        "lmax": 0.7504729001455357,
-        "lmin": -0.418336718629499,
+        "lmax": 0.7532374891457215,
+        "lmin": -0.4193953119966609,
         "pub_lmax": 0.75323748914578,
         "pub_lmin": -0.4193953119966648
       },
       "N16": {
-        "lmax": 0.7588932029018974,
-        "lmin": -0.42152960176243925,
+        "lmax": 0.7601744418454432,
+        "lmin": -0.4220149407429187,
         "pub_lmax": 0.76017444184544,
         "pub_lmin": -0.4220149407429199
       }
@@ -323,126 +325,136 @@
     }
   },
   "bounded_fractal_nonlocal": {
+    "autocovariance_model": "phi1*phi2*(1 + r/ell)^(-alpha)*exp(-r/xi), alpha = 3 - d_f, ell = 1, k_r = 1",
+    "phi1_phi2_normalized": 1.0,
     "ft_checks_3d": {
       "1.5": {
-        "analytic": 24.79244179226935,
-        "quad": 24.7924417922693,
-        "rel_err": 2.1251194397975982e-15
+        "analytic_laplace_debye": 9.582222091257918,
+        "direct_sine_quad": 9.582222091257867,
+        "rel_err": 5.475785502001241e-15
       },
       "2.0": {
-        "analytic": 25.132741228718345,
-        "quad": 25.13274122871735,
-        "rel_err": 3.9670416190592793e-14
+        "analytic_laplace_debye": 13.028733874461915,
+        "direct_sine_quad": 13.02873387446092,
+        "rel_err": 7.631309312110578e-14
       },
       "2.5": {
-        "analytic": 22.48939207194029,
-        "quad": 22.489392071921507,
-        "rel_err": 8.352370746964898e-13
+        "analytic_laplace_debye": 15.015557219888583,
+        "direct_sine_quad": 15.015557219869825,
+        "rel_err": 1.249216699625629e-12
       }
     },
     "ir_scaling_3d": {
       "1.5": [
         {
           "xi": 10,
-          "I_s": 24.12585845002905,
-          "I_s_trace": 21.057981672742635,
-          "ratio_trans_over_trace": 1.145687123531761,
-          "I_t": 11.179685165089838,
-          "one_minus_g": 0.46339014996071065
+          "I_s": 10.51764966903778,
+          "I_s_trace": 8.362424570464546,
+          "ratio_trans_over_trace": 1.25772729911195,
+          "I_t": 2.4968814076746026,
+          "one_minus_g": 0.23739918006824356
         },
         {
           "xi": 100,
-          "I_s": 32.32704660139981,
-          "I_s_trace": 26.80231133081374,
-          "ratio_trans_over_trace": 1.2061290611244584,
-          "I_t": 11.675127505771856,
-          "one_minus_g": 0.3611566391984075
+          "I_s": 16.76003611712507,
+          "I_s_trace": 12.563571973817993,
+          "ratio_trans_over_trace": 1.3340183947727882,
+          "I_t": 2.5360902983205693,
+          "one_minus_g": 0.15131771080906226
         },
         {
           "xi": 1000,
-          "I_s": 35.23392311295765,
-          "I_s_trace": 28.766049389381006,
-          "ratio_trans_over_trace": 1.2248440039863193,
-          "I_t": 11.721686752477638,
-          "one_minus_g": 0.33268185080891155
+          "I_s": 19.401970012155203,
+          "I_s_trace": 14.326514394515074,
+          "ratio_trans_over_trace": 1.3542700951449345,
+          "I_t": 2.5364714694607486,
+          "one_minus_g": 0.13073267652056292
         },
         {
           "xi": 10000,
-          "I_s": 36.183295915909085,
-          "I_s_trace": 29.401514276284644,
-          "ratio_trans_over_trace": 1.2306609644624547,
-          "I_t": 11.726292476041396,
-          "one_minus_g": 0.3240802745911705
+          "I_s": 20.3221752921366,
+          "I_s_trace": 14.940114444117166,
+          "ratio_trans_over_trace": 1.3602422771358809,
+          "I_t": 2.53645578004555,
+          "one_minus_g": 0.12481221835671297
         }
       ],
       "2.0": [
         {
           "xi": 10,
-          "I_s": 31.53534575462725,
-          "I_s_trace": 25.107446914569213,
-          "ratio_trans_over_trace": 1.2560156300212306,
-          "I_t": 8.219903680799646,
-          "one_minus_g": 0.26065684342761714
+          "I_s": 20.763098839713106,
+          "I_s_trace": 15.55035096629379,
+          "ratio_trans_over_trace": 1.3352173777118101,
+          "I_t": 2.9730087134157626,
+          "one_minus_g": 0.14318713870057567
         },
         {
           "xi": 100,
-          "I_s": 60.30060639382528,
-          "I_s_trace": 44.38718449213823,
-          "ratio_trans_over_trace": 1.358513883765383,
-          "I_t": 8.37456537925309,
-          "one_minus_g": 0.1388802846286242
+          "I_s": 46.92932873394491,
+          "I_s_trace": 32.94505258996738,
+          "ratio_trans_over_trace": 1.4244727218385471,
+          "I_t": 2.863788250199706,
+          "one_minus_g": 0.06102342239828952
         },
         {
           "xi": 1000,
-          "I_s": 89.23261819011526,
-          "I_s_trace": 63.677172587330745,
-          "ratio_trans_over_trace": 1.4013282085936876,
-          "I_t": 8.377535793263688,
-          "one_minus_g": 0.0938842316092851
+          "I_s": 75.35693850956447,
+          "I_s_trace": 51.88389925285253,
+          "ratio_trans_over_trace": 1.4524147104348835,
+          "I_t": 2.8410838568298664,
+          "one_minus_g": 0.037701688962181894
         },
         {
           "xi": 10000,
-          "I_s": 118.16771025922877,
-          "I_s_trace": 82.96726331704654,
-          "ratio_trans_over_trace": 1.424269109704983,
-          "I_t": 8.377579818734231,
-          "one_minus_g": 0.07089567700310036
+          "I_s": 104.2158257735658,
+          "I_s_trace": 71.1217060829464,
+          "ratio_trans_over_trace": 1.465316729776182,
+          "I_t": 2.8385720325263497,
+          "one_minus_g": 0.02723743741851489
         }
       ],
       "2.5": [
         {
           "xi": 10,
-          "I_s": 54.24598488933952,
-          "I_s_trace": 39.35345354317184,
-          "ratio_trans_over_trace": 1.378430099656442,
-          "I_t": 5.695112353211706,
-          "one_minus_g": 0.10498679975724648
+          "I_s": 46.70963181621103,
+          "I_s_trace": 33.096603422890034,
+          "ratio_trans_over_trace": 1.4113119470110354,
+          "I_t": 3.1937013799433553,
+          "one_minus_g": 0.06837350789896293
         },
         {
           "xi": 100,
-          "I_s": 207.22085012793193,
-          "I_s_trace": 141.0458180525897,
-          "ratio_trans_over_trace": 1.4691740101834747,
-          "I_t": 5.219432956444629,
-          "one_minus_g": 0.025187778899769534
+          "I_s": 196.16043165666605,
+          "I_s_trace": 132.38047298184995,
+          "ratio_trans_over_trace": 1.4817927994830526,
+          "I_t": 2.6285267135579313,
+          "one_minus_g": 0.013399882388914017
         },
         {
           "xi": 1000,
-          "I_s": 688.9495556345215,
-          "I_s_trace": 462.1363533611177,
-          "ratio_trans_over_trace": 1.4907928160677932,
-          "I_t": 5.123137505661256,
-          "one_minus_g": 0.007436157645740629
+          "I_s": 676.5115066232435,
+          "I_s_trace": 452.5477939837259,
+          "ratio_trans_over_trace": 1.4948951593996092,
+          "I_t": 2.525044853574368,
+          "one_minus_g": 0.0037324492323536967
         },
         {
           "xi": 10000,
-          "I_s": 2211.9504218762413,
-          "I_s_trace": 1477.4628428887072,
-          "ratio_trans_over_trace": 1.4971276147638866,
-          "I_t": 5.111670960111361,
-          "one_minus_g": 0.0023109337847525046
+          "I_s": 2199.0459473007186,
+          "I_s_trace": 1467.562871449717,
+          "ratio_trans_over_trace": 1.4984338934170591,
+          "I_t": 2.5128869853374973,
+          "one_minus_g": 0.0011427169079491096
         }
       ]
+    },
+    "small_ell_check": {
+      "ell": 0.01,
+      "xi": 10000,
+      "df20_It_over_ell": 8.212303116039298,
+      "df20_asymptotic_8pi_over_3": 8.377580409572783,
+      "df15_ratio_trans_over_trace": 1.2340718346546276,
+      "df15_asymptotic_37_over_30": 1.2333333333333334
     },
     "debye_kk_exact_check": {
       "Q": 1.3,
@@ -454,7 +466,29 @@
       "rel_err_Re": 1.219716674356828e-37
     }
   },
-  "quenched_vs_annealed_2d": {
+  "quenched_two_ensemble_2d": {
+    "params": {
+      "rng": "numpy.random.default_rng",
+      "seed": 20261234,
+      "k": 6.283185307179586,
+      "lambda": 1.0,
+      "delta": 0.35,
+      "N_scat": 16,
+      "L_box": 6.0,
+      "box": [
+        0.0,
+        6.0,
+        -3.0,
+        3.0
+      ],
+      "n_real": 200,
+      "x_obs": 10.0,
+      "y_obs": 0.0,
+      "hard_core_r_min": 0.25,
+      "uniform_generator": "rejection-sampled uniform in [0, L_box] x [-L_box/2, L_box/2] with r_min=0.25",
+      "clustered_generator": "4 cluster centers uniform in [0.5, L_box-0.5] x [-L_box/2+0.5, L_box/2-0.5] with sep>=1.4; 4 pts/cluster ~ N(c, 0.22^2 I) with r_min=0.25 (unrejected at outer box edge)",
+      "sampling_order": "all 200 uniform_poisson_hc realizations first, then all 200 hierarchical_fractal_clustered realizations, from one shared RNG stream"
+    },
     "uniform_poisson_hc": {
       "n_real": 200,
       "mean_C_ext": 3.7430123999493823,
@@ -467,7 +501,9 @@
       "incoh_intensity": 0.046850598747970096,
       "coherent_fraction": 0.9085942643745185,
       "intensity_scintillation_index": 0.15085011842779794,
-      "mean_recurrent_ms_fraction": 0.49143182493275417
+      "mean_ms_correction_fraction": 0.49143182493275417,
+      "pts_outside_nominal_box": 0,
+      "max_box_excursion_lambda": 0.0
     },
     "hierarchical_fractal_clustered": {
       "n_real": 200,
@@ -481,8 +517,9 @@
       "incoh_intensity": 0.11501114355901365,
       "coherent_fraction": 0.7493368464550836,
       "intensity_scintillation_index": 0.3090077534847304,
-      "mean_recurrent_ms_fraction": 0.6119985417791807
+      "mean_ms_correction_fraction": 0.6119985417791807,
+      "pts_outside_nominal_box": 3,
+      "max_box_excursion_lambda": 0.07471042739972145
     }
-  },
-  "elapsed_s": 33.52
+  }
 }
